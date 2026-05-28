@@ -1,0 +1,83 @@
+class ClassroomBooking:
+    def __init__(self):
+        # สร้างโต๊ะครู (T1) และโต๊ะนักเรียน (S1 ถึง S18)
+        # สถานะ: False = ว่าง, True = ถูกจองแล้ว
+        self.tables = {"T1": False}
+        for i in range(1, 19):
+            self.tables[f"S{i}"] = False
+
+    def display_tables(self):
+        """แสดงสถานะของโต๊ะทั้งหมด"""
+        print("\n=== สถานะโต๊ะในห้องเรียน ===")
+        # แสดงโต๊ะครู
+        status_t = "[ X ]" if self.tables["T1"] else "[ ว่าง ]"
+        print(f"โต๊ะครู: T1 {status_t}")
+        print("-" * 30)
+        
+        # แสดงโต๊ะนักเรียน (เรียงเป็นแถว แถวละ 3 ตัวเพื่อความสวยงาม)
+        print("โต๊ะนักเรียน:")
+        student_keys = [f"S{i}" for i in range(1, 19)]
+        for i in range(0, len(student_keys), 3):
+            row = student_keys[i:i+3]
+            row_str = ""
+            for key in row:
+                status_s = "[X]" if self.tables[key] else "[ ]"
+                row_str += f"{key}: {status_s:<6} "
+            print(row_str)
+        print("============================")
+
+    def book_table(self, table_id):
+        """ฟังก์ชันจองโต๊ะ"""
+        if table_id not in self.tables:
+            print(f"❌ ไม่พบรหัสโต๊ะ {table_id} ในระบบ (กรุณาใช้ T1 หรือ S1-S18)")
+            return
+
+        if self.tables[table_id]:
+            print(f"❌ โต๊ะ {table_id} ถูกจองไปแล้ว!")
+        else:
+            self.tables[table_id] = True
+            print(f"✅ จองโต๊ะ {table_id} สำเร็จแล้ว!")
+
+    def cancel_booking(self, table_id):
+        """ฟังก์ชันยกเลิกการจอง"""
+        if table_id not in self.tables:
+            print(f"❌ ไม่พบรหัสโต๊ะ {table_id}")
+            return
+
+        if not self.tables[table_id]:
+            print(f"⚠️ โต๊ะ {table_id} ยังไม่ได้ถูกจอง")
+        else:
+            self.tables[table_id] = False
+            print(f"🔄 ยกเลิกการจองโต๊ะ {table_id} เรียบร้อยแล้ว")
+
+
+# --- ส่วนควบคุมการทำงาน (Menu Interface) ---
+def main():
+    system = ClassroomBooking()
+    
+    while True:
+        print("\n--- ระบบจองโต๊ะเรียน ---")
+        print("1. แสดงสถานะโต๊ะทั้งหมด")
+        print("2. จองโต๊ะ")
+        print("3. ยกเลิกการจอง")
+        print("4. ออกจากโปรแกรม")
+        
+        choice = input("กรุณาเลือกเมนู (1-4): ").strip()
+        
+        if choice == "1":
+            system.display_tables()
+        elif choice == "2":
+            system.display_tables()
+            table_id = input("กรอกรหัสโต๊ะที่ต้องการจอง (เช่น T1, S1, S15): ").strip().upper()
+            system.book_table(table_id)
+        elif choice == "3":
+            table_id = input("กรอกรหัสโต๊ะที่ต้องการยกเลิก (เช่น T1, S1): ").strip().upper()
+            system.cancel_booking(table_id)
+        elif choice == "4":
+            print("ขอบคุณที่ใช้บริการระบบจองโต๊ะครับ! 👋")
+            break
+        else:
+            print("❌ เมนูไม่ถูกต้อง กรุณาเลือก 1-4")
+
+if __name__ == "__main__":
+    main()
